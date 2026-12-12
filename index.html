@@ -5,6 +5,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/vue@3.5.21/dist/vue.global.prod.js"></script>
 <style>
 :root{--ink:#17243c;--blue:#234bd8;--line:#dbe0e6;--muted:#607084;--mono:'IBM Plex Mono',monospace;color:var(--ink);font:15px 'DM Sans',system-ui,sans-serif;background:#f6f7f9}*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button,.upload,select{cursor:pointer}button:disabled,textarea:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ee9b40;outline-offset:3px}button:hover:not(:disabled),.upload:hover{filter:brightness(.95)}h1,h2,h3,p{margin:0}h1,h2,h3,.brand{font-family:Manrope,system-ui,sans-serif;font-weight:800}header{background:white;border-bottom:1px solid var(--line)}.wrap{width:min(1216px,92%);margin:auto}.bar,.row,.actions{display:flex;align-items:center;gap:12px}.bar{height:72px;justify-content:space-between}.brand{font-size:26px;letter-spacing:-1.6px;display:flex;align-items:center;gap:10px}.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--ink);color:white}.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.nav{border:0;background:none;color:var(--muted);font-weight:600;padding:9px;display:inline-flex;align-items:center;gap:7px}.badge,.tag,.micro,.label{font:500 11px var(--mono)}.badge{background:#edf5ee;border:1px solid #d5e7d9;padding:5px 9px;border-radius:6px;color:#356449}.badge:before{content:'●';color:#40945d;margin-right:6px}main{padding:28px 0 42px}.hero{position:relative;overflow:hidden;border-radius:14px;background-color:#2249cb;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:27px 27px;color:white;padding:32px 38px;isolation:isolate}.hero h1{font-size:clamp(38px,5vw,68px);line-height:1.15;letter-spacing:-.065em;margin:8px 0}.hero p{color:#e1e9ff;font-size:16px}.label{text-transform:uppercase;letter-spacing:.13em;font-weight:600}.hero .label{display:flex;align-items:center;gap:9px;color:#e5edff}.hero .label:before{content:'';width:24px;height:2px;background:#bdf580}.atlas{position:absolute;height:155%;width:43%;top:-23%;right:0;z-index:-1}.sectionhead,.cardhead{display:flex;align-items:center;justify-content:space-between;gap:12px}.sectionhead{margin:26px 0 12px}.sectionhead h2,.cardhead h2{font-size:21px;letter-spacing:-.055em}.micro{color:var(--muted)}.modules{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.module,.card,dialog{background:white;border:1px solid var(--line);border-radius:11px}.module{padding:16px 18px;text-align:left;position:relative;color:var(--ink)}.module.on{border-color:var(--blue);background:#eff3ff;box-shadow:inset 0 0 0 1px var(--blue)}.module.on:after{content:'✓';position:absolute;right:13px;top:13px;background:var(--blue);color:white;border-radius:50%;width:16px;height:16px;text-align:center;font-size:11px}.tile{width:35px;height:35px;display:grid;place-items:center;border-radius:8px;margin-bottom:12px}.module strong{display:block;font:800 16px Manrope,sans-serif;letter-spacing:-.045em}.module small{color:var(--muted);font-size:12px}.gridmain{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(270px,1fr);gap:18px;margin-top:22px;align-items:start}.stack{display:grid;gap:16px}.card{padding:23px}.cardhead{padding-bottom:17px;border-bottom:1px solid var(--line);margin-bottom:18px}.tag{padding:4px 8px;border-radius:4px;background:#eef2ff;color:var(--blue)}.btn,.upload{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:6px;border:1px solid #cfd7e1;background:white;color:var(--ink);font-weight:600;font-size:13px;padding:9px 13px}.primary{background:var(--blue);color:white;border-color:var(--blue)}.btn .icon,.nav .icon{width:16px;height:16px}.prompt{margin:14px 0 18px;padding:18px 20px;background:#f5f7fb;border-left:3px solid #6983e6;border-radius:0 6px 6px 0;white-space:pre-wrap;line-height:1.78}.field{display:block;font-weight:700;font-size:13px;margin:12px 0 6px}textarea,input:not([type=checkbox]),select{background:white;color:var(--ink);width:100%;border:1px solid #cfd7e1;border-radius:6px;padding:10px}textarea{resize:vertical;min-height:100px}select{font-size:13px}.actions{flex-wrap:wrap;margin-top:12px}.sideTitle{display:flex;gap:9px;align-items:center;font-size:18px;letter-spacing:-.045em}.sideTitle .icon{color:var(--blue)}.desc{color:var(--muted);font-size:13px;line-height:1.6;margin:8px 0 12px}.upload{width:100%;border-style:dashed;background:#fafbfc;margin-top:10px}.notice{background:#fff5da;padding:12px 16px;border-radius:8px;margin-bottom:12px;font-size:14px}.notice button{float:right}.score{font:800 38px Manrope,sans-serif;color:var(--blue)}.stats{display:flex;gap:30px;margin-top:12px}.right{margin-left:auto}.plain{background:none;border:0;color:var(--blue);cursor:pointer}.results h3{margin-top:16px;font-size:15px}.results p{white-space:pre-wrap;line-height:1.6}.history{list-style:none;padding:0}.history li{border-top:1px solid var(--line);padding:12px 0}.history p{margin:4px 0;font-size:13px}.status{border-radius:5px;padding:6px 9px;background:#eef3ff}.bad{background:#ffebe8;color:#8f2924}.good{background:#e8f6e9;color:#266137}dialog{color:var(--ink);margin:auto 0 auto auto;width:min(445px,100%);height:100dvh;max-height:100dvh;padding:24px;overflow:auto}dialog::backdrop{background:#101a3590}.formgroup{border-top:1px solid var(--line);margin:22px 0;padding-top:16px}.foot{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[v-cloak]{display:none}@media(max-width:850px){.gridmain{grid-template-columns:1.6fr 1fr}.card{padding:16px}.atlas{opacity:.72}.nav{padding:5px}.module{padding:13px}.module strong{font-size:14px}}@media(max-width:670px){.wrap{width:94%}.bar{height:auto;min-height:61px;flex-wrap:wrap;gap:5px;padding:8px 0}.bar .actions{margin:0}.nav span{display:none}.badge{font-size:9px}.hero{padding:24px 18px}.hero p{max-width:70%;font-size:14px}.atlas{right:-10%;opacity:.55}.modules{grid-template-columns:1fr 1fr}.gridmain{grid-template-columns:1fr}.module .tile{margin-bottom:6px}.cardhead{flex-wrap:wrap}.sectionhead{margin-top:20px}}
+.loader{display:inline-block;width:14px;height:14px;border:2px solid #c8d4ed;border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.loader{animation:none}}
 </style></head><body>
 <div id="app" v-cloak>
 <header><div class="wrap bar"><div class="brand"><span class="mark"><ico n="layers"></ico></span>det-diy</div><div class="row"><span class="badge">{{ environment }}</span><button class="nav" @click="openPanel('History')" aria-label="Score history"><ico n="clock"></ico><span>History</span></button><button class="nav" @click="openPanel('Settings')" aria-label="Settings"><ico n="settings"></ico><span>Settings</span></button></div></div></header>
@@ -24,7 +25,7 @@
 <div class="actions flex flex-wrap items-center"><button class="btn primary" :disabled="busy||!s.answer.trim()||(active==='write'&&(!s.second.trim()||s.phase!=='done'))" @click="evaluate"><ico n="check"></ico>{{busy==='grade'?'Evaluating…':'Evaluate Response'}}</button><button class="btn" v-if="['p1','p2','talk'].includes(s.phase)" @click="finishPhase">Finish early</button><span class="micro right">{{words}} words</span></div>
 <p role="status" v-if="message" class="desc">{{message}}</p>
 <div v-if="s.evaluation" class="results foot"><span class="label">Latest evaluation</span><div class="score">{{s.evaluation.score}} <small class="micro">/ 160</small></div><p>{{s.evaluation.summary}}</p><h3>What holds you back from 135+</h3><p>{{s.evaluation.weaknesses}}</p><h3>145+ model rewrite</h3><p>{{s.evaluation.rewrite}}</p></div></section>
-<aside class="stack grid gap-4"><section class="card"><h2 class="sideTitle"><ico n="book"></ico>Source library</h2><p class="desc">Ground your tasks in a preparation PDF.</p><label class="field" for="repo">Repository PDF</label><select id="repo" v-model="selection" @change="loadRemote" :disabled="pdfBusy"><option value="">Select a document…</option><option v-for="f in files" :value="f.download_url">{{f.name}}</option></select><button v-if="repoError" class="plain" @click="getFiles">Retry repository list</button><button class="upload" :disabled="pdfBusy" @click="$refs.pdf.click()"><ico n="upload"></ico>Upload local PDF</button><input ref="pdf" class="sr" tabindex="-1" type="file" accept=".pdf,application/pdf" @change="localPdf"><p class="desc" role="status">{{pdfStatus || (state.cachedPdfContext.filename ? 'Loaded: '+state.cachedPdfContext.filename : 'No PDF loaded')}}</p></section>
+<aside class="stack grid gap-4"><section class="card"><h2 class="sideTitle"><ico n="book"></ico>Source library</h2><p class="desc">Ground your tasks in a preparation PDF.</p><label class="field" for="repo">Repository PDF</label><select id="repo" v-model="selection" @change="loadRemote" :disabled="pdfBusy"><option value="">{{listing && !files.length ? "Loading documents…" : "Select a document…"}}</option><option v-for="f in files" :key="f.download_url" :value="f.download_url">{{f.name}}{{cachedUrls.has(pdfKey(f)) ? " · Cached" : ""}}</option></select><button v-if="repoError" class="plain" @click="getFiles">Retry repository list</button><p v-if="repoError" class="desc">{{files.length ? "Repository unavailable. Showing the saved list." : "Repository unavailable. Retry or upload a local PDF."}}</p><button class="upload" :disabled="pdfBusy" @click="$refs.pdf.click()"><ico n="upload"></ico>Upload local PDF</button><input ref="pdf" class="sr" tabindex="-1" type="file" accept=".pdf,application/pdf" @change="localPdf"><p v-if="listing" class="desc" role="status"><span class="loader" aria-hidden="true"></span>Loading repository list…</p><p class="desc" role="status"><span v-if="pdfBusy" class="loader" aria-hidden="true"></span>{{pdfStatus || (state.cachedPdfContext.filename ? 'Loaded: '+state.cachedPdfContext.filename : 'No PDF loaded')}}</p></section>
 <section class="card"><h2 class="sideTitle"><ico n="chart"></ico>Practice snapshot</h2><div class="stats"><div><div class="score">{{state.scoreHistory.length}}</div><div class="micro">Attempts</div></div><div><div class="score">{{best??'—'}}</div><div class="micro">Best score</div></div></div></section></aside></div>
 </main>
 <dialog ref="drawer" @click="backdrop" @close="panel=''"><div class="cardhead"><h2>{{panel}}</h2><button class="btn" @click="$refs.drawer.close()" aria-label="Close drawer">✕</button></div>
@@ -93,7 +94,7 @@ const app=createApp({setup(){
  function backup(){const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='det-diy-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
  function replace(d){cancel();stopMic();pdfVersion++;pdfBusy.value=false;selection.value='';pdfStatus.value='';Object.assign(state,d);testResult.value=null}
  async function restore(e){const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=validState(JSON.parse(await f.text()));if(confirm('Replace your current practice data with this backup?')){replace(d);dataMsg.value='Backup imported.'}}catch(err){dataMsg.value='Import failed: '+err.message}}
- function reset(){if(!confirm('Erase all saved det-diy settings, drafts and scores?'))return;replace(fresh());try{localStorage.removeItem(KEY);dataMsg.value='Local data reset.'}catch{dataMsg.value='Could not clear browser storage.'}}
+ async function reset(){if(!confirm('Erase all saved det-diy settings, drafts, scores and cached PDFs?'))return;replace(fresh());try{localStorage.removeItem(KEY);if(window.caches)await caches.delete(cacheName);cachedUrls.value.clear();dataMsg.value='Local data reset.'}catch{dataMsg.value='Could not clear browser storage.'}}
  async function chat(system,user,max_tokens,signal){
  const a=settings.value,u=new URL(a.apiUrl);if(!['http:','https:'].includes(u.protocol)||!a.modelName)throw Error('Set a valid HTTP(S) endpoint and model in Settings.');
  const ctrl=new AbortController(),abort=()=>ctrl.abort(),timeout=setTimeout(abort,120000);signal?.addEventListener('abort',abort,{once:true});
@@ -124,15 +125,65 @@ const app=createApp({setup(){
  if(current()){if(target.answer!==input.answer||target.second!==input.followUpAnswer)throw Error('Your response changed. Evaluate the revised draft.');target.evaluation=result;state.scoreHistory.push({id:globalThis.crypto?.randomUUID?.()??Date.now()+'-'+Math.random(),date:new Date().toISOString(),taskType:type,score,summary:result.summary})}
  })}
  const files=ref([]),repoError=ref(false),pdfBusy=ref(false),selection=ref(''),pdfStatus=ref('');let pdfVersion=0;
- async function getFiles(){repoError.value=false;try{const r=await fetch('https://api.github.com/repos/SaifRasool92/Duolingo-English-Test-Preparation/contents/',{signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error();files.value=(await r.json()).filter(f=>f.type==='file'&&/\.pdf$/i.test(f.name)&&f.download_url?.startsWith('https://raw.githubusercontent.com/'));if(!files.value.length)throw Error()}catch{repoError.value=true}}
- async function extract(name,source){const version=++pdfVersion;pdfBusy.value=true;pdfStatus.value='Reading PDF…';let doc;
+ const listing=ref(false),cachedUrls=ref(new Set());
+ const repository='https://api.github.com/repos/SaifRasool92/Duolingo-English-Test-Preparation/contents/';
+ const cacheName='det-diy-repository-v1:'+new URL('.',location.href).pathname;
+ const pdfKey=file=>file.download_url+'?revision='+encodeURIComponent(file.sha);
+ async function openCache(){
+   try{return await window.caches.open(cacheName)}catch{return null}
+ }
+ async function getFiles(){
+   if(listing.value)return;
+   listing.value=true;repoError.value=false;
+   try{
+     const cache=await openCache();
+     if(cache){
+       try{
+         cachedUrls.value=new Set((await cache.keys()).map(key=>key.url));
+         const saved=await cache.match(repository);
+         if(saved)files.value=await saved.json();
+       }catch{/* A fresh listing is still available when a cache read fails. */}
+     }
+     const response=await fetch(repository,{signal:AbortSignal.timeout(20000)});
+     if(!response.ok)throw Error('Repository unavailable');
+     const list=(await response.json()).filter(f=>f.type==='file'&&/\.pdf$/i.test(f.name)&&f.download_url?.startsWith('https://raw.githubusercontent.com/'))
+       .map(({name,download_url,sha})=>({name,download_url,sha}));
+     files.value=list;
+     if(cache)await cache.put(repository,new Response(JSON.stringify(list))).catch(()=>{});
+   }catch{repoError.value=true}finally{listing.value=false}
+ }
+ async function extract(name,source,onLoaded){const version=++pdfVersion;pdfBusy.value=true;pdfStatus.value='Reading PDF…';let doc;
  try{const pdfjs=await import(PDFJS+'pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.mjs';
- doc=await pdfjs.getDocument({...await source(),isEvalSupported:false}).promise;let text='';
+ const input=await source(version);if(version!==pdfVersion)return;doc=await pdfjs.getDocument({...input,isEvalSupported:false}).promise;let text='';
  for(let i=1;i<=doc.numPages&&text.length<18000;i++){if(version!==pdfVersion)return;pdfStatus.value='Reading page '+i+' of '+doc.numPages+'…';const page=await doc.getPage(i);const content=await page.getTextContent();text+=(content.items.map(t=>t.str||'').join(' ').trim()+'\n').trimStart();page.cleanup()}
  text=text.slice(0,18000).trim();if(!text)throw Error('No selectable text found. Use a text-based PDF.');
- if(version===pdfVersion){state.cachedPdfContext={filename:name,text};pdfStatus.value=''}
+ if(version===pdfVersion){state.cachedPdfContext={filename:name,text};const note=await onLoaded?.();if(version===pdfVersion)pdfStatus.value=note||''}
  }catch(e){if(version===pdfVersion)pdfStatus.value='PDF not loaded: '+e.message}finally{if(version===pdfVersion){pdfBusy.value=false;selection.value=''}if(doc)await doc.destroy()}}
- function loadRemote(){const f=files.value.find(f=>f.download_url===selection.value);if(f)extract(f.name,async()=>({url:f.download_url}))}
+ function loadRemote(){
+   const file=files.value.find(f=>f.download_url===selection.value);
+   if(!file)return;
+   const key=pdfKey(file);
+   let cache,download;
+   extract(file.name,async version=>{
+     cache=await openCache();
+     const saved=await cache?.match(key).catch(()=>null);
+     if(version!==pdfVersion)throw Error('Cancelled');
+     pdfStatus.value=saved?'Opening cached PDF…':'Downloading '+file.name+'…';
+     const response=saved||await fetch(file.download_url,{signal:AbortSignal.timeout(90000)});
+     if(!response.ok)throw Error('Download returned HTTP '+response.status+'.');
+     if(!saved&&cache)download=response.clone();
+     return {data:await response.arrayBuffer()};
+   },async()=>{
+     if(cache){
+       try{
+         if(download)await cache.put(key,download);
+         cachedUrls.value.add(key);
+         return 'Loaded: '+file.name+(download?' · Saved to browser cache':' · From browser cache');
+       }catch{/* The extracted text remains usable if storage is full. */}
+     }
+     return 'Loaded: '+file.name+' · PDF file not cached; extracted text is available.';
+   });
+ }
  function localPdf(e){const f=e.target.files[0];e.target.value='';if(f)extract(f.name,async()=>({data:await f.arrayBuffer()}))}
  const now=ref(Date.now()),dur={p1:300,p2:180,prep:20,talk:90},phases={ready:'Ready',p1:'Part 1',break:'Part 2 ready',p2:'Part 2',prep:'Preparation',talk:'Speaking',done:'Finished'};
  const phaseName=computed(()=>phases[s.value.phase]),nextPhase=computed(()=>active.value==='speak'?'preparation':s.value.phase==='ready'?'Part 1':'Part 2');
@@ -148,7 +199,7 @@ const app=createApp({setup(){
  function syncProtocol(){protocol.value=location.protocol;tick()}
  onMounted(()=>{document.getElementById('boot').remove();tick();ticker=setInterval(tick,250);window.addEventListener('pageshow',syncProtocol);getFiles()});
  onUnmounted(()=>{clearInterval(ticker);stopMic();cancel();window.removeEventListener('pageshow',syncProtocol);audioContext?.close()});
- return {modules,presets,state,settings,storageError,active,s,mod,words,best,formatBionic,environment,helper,drawer,panel,message,dataMsg,busy,testing,testResult,openPanel,backdrop,preset,switchTab,backup,restore,reset,testConnection,generate,evaluate,files,repoError,pdfBusy,selection,pdfStatus,getFiles,loadRemote,localPdf,phaseName,nextPhase,clock,supported,mic,interim,startMic,stopMic,startTimer,finishPhase}
+ return {modules,presets,state,settings,storageError,active,s,mod,words,best,formatBionic,environment,helper,drawer,panel,message,dataMsg,busy,testing,testResult,openPanel,backdrop,preset,switchTab,backup,restore,reset,testConnection,generate,evaluate,files,repoError,listing,cachedUrls,pdfKey,pdfBusy,selection,pdfStatus,getFiles,loadRemote,localPdf,phaseName,nextPhase,clock,supported,mic,interim,startMic,stopMic,startTimer,finishPhase}
 }});
 app.component('ico',{props:['n'],setup(){return {paths}},template:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path :d="paths[n]"/></svg>'});
 app.mount('#app');
