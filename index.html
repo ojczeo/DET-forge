@@ -114,7 +114,8 @@
               </button>
             </div>
             <p class="desc">{{mod.tip}}</p>
-            <div class="prompt" v-html="formatBionic(s.task)"></div>
+            <letter-gaps v-if="letterMode" :session="s" :format-bionic="formatBionic" @edit="editLetters"></letter-gaps>
+            <div v-else class="prompt" v-html="formatBionic(s.task)"></div>
             <div v-if="active==='write'||active==='speak'" class="actions">
               <span class="tag">{{phaseName}} · {{clock}}</span>
               <button class="btn" v-if="s.phase==='ready'||s.phase==='break'" @click="startTimer">
@@ -128,11 +129,11 @@
                 {{mic?'Stop microphone':'Start transcription'}}
               </button>
             </div>
-            <label class="field" for="answer">
+            <label v-if="!letterMode" class="field" for="answer">
               {{active==='write'?'Part 1 response':'Your response'}}
             </label>
             <textarea
-              id="answer"
+              v-if="!letterMode" id="answer"
               v-model="s.answer"
               :disabled="active==='write' && s.phase!=='p1'"
               placeholder="Type your response here…"
@@ -146,17 +147,20 @@
             <div class="actions flex flex-wrap items-center">
               <button
                 class="btn primary"
-                :disabled="busy||!s.answer.trim()||(active==='write'&&(!s.second.trim()||s.phase!=='done'))"
+                :disabled="!!busy"
                 @click="evaluate"
               >
                 <ico n="check"></ico>
                 {{busy==='grade'?'Evaluating…':'Evaluate Response'}}
               </button>
-              <button class="btn" v-if="['p1','p2','talk'].includes(s.phase)" @click="finishPhase">
-                Finish early
+              <button class="btn" v-if="['p1','p2','prep','talk'].includes(s.phase)" @click="finishPhase">
+                {{s.phase==='prep'?'Finish early · Start speaking':s.phase==='p1'?'Finish early · Next part':'Finish early'}}
               </button>
-              <span class="micro right">{{words}} words</span>
+              <span class="micro right" v-if="letterMode">{{s.letters.replace(/_/g,'').length}} letters entered</span>
+              <span class="micro right" v-else>{{words}} words</span>
             </div>
+            <div v-if="activeRequest" role="status" class="desc">{{activeRequest.label}} · {{activeRequest.stage}} · {{elapsed(activeRequest)}} s
+              <progress class="request-progress" aria-label="Request in progress"></progress></div>
             <p role="status" v-if="message" class="desc">{{message}}</p>
             <div v-if="s.evaluation" class="results foot">
               <span class="label">Latest evaluation</span>
@@ -275,7 +279,14 @@
             </label>
           </div>
           <div class="formgroup">
-            <h3>Local data</h3>
+            <h3>API request log</h3>
+            <p class="desc">Last 50 requests in this session.</p>
+            <p v-if="!requestLog.length" class="desc">No requests yet.</p>
+            <ul class="history"><li v-for="entry in requestLog" :key="entry.id"><strong>{{entry.label}}</strong> · {{entry.stage}}
+              <p class="micro">{{new Date(entry.start).toLocaleTimeString()}} · {{elapsed(entry)}} s · {{entry.model}} <span v-if="entry.http">· HTTP {{entry.http}}</span></p>
+              <progress v-if="!entry.end" class="request-progress" aria-label="Request in progress"></progress></li></ul>
+          </div>
+          <div class="formgroup"><h3>Local data</h3>
             <p class="desc">
               Backups include your API key, source text and practice history. Keep them private.
             </p>

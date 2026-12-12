@@ -27,7 +27,7 @@ const modules = [
     icon: "book",
     bg: "#dce6ff",
     color: "#254bd4",
-    tip: "Complete the missing words in order, using the paragraph as your guide.",
+    tip: "Type the missing letters directly in each word. Backspace moves back from an empty box.",
   },
   {
     id: "write",
@@ -119,7 +119,7 @@ function fresh() {
     currentSession: {
       active: "read",
       tasks: {
-        read: { ...base, ...ctest(paragraph) },
+        read: { ...base, letters: "", ...ctest(paragraph) },
         write: {
           ...base,
           task:
@@ -190,6 +190,7 @@ function validState(data) {
     )
       fail();
     for (const k of Object.keys(out)) out[k] = t[k];
+    if (id === "read") out.letters = typeof t.letters === "string" ? t.letters : "";
   }
   d.scoreHistory = data.scoreHistory.map((h) => {
     if (
