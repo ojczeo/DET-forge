@@ -1,4 +1,4 @@
-name: Deploy det-diy to GitHub Pages
+name: Deploy DET-forge to GitHub Pages
 
 on:
   push:

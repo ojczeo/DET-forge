@@ -1,5 +1,5 @@
 {
-  "name": "det-diy",
+  "name": "det-forge",
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },
