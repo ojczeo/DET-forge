@@ -19,7 +19,6 @@ export function readCompletion(body, { ping = false } = {}) {
   const text = Array.isArray(content)
     ? content.filter(part => part?.type === "text").map(part => part.text).join("")
     : typeof content === "string" ? content : "";
-  // Some local models include their thinking section inline rather than in a separate field.
   const final = text.replace(/^[\s\S]*?<\/think>/i, "").trim();
   if (!final || /^<think>/i.test(final)) {
     throw new CompletionError(choice.finish_reason === "length"
@@ -29,11 +28,43 @@ export function readCompletion(body, { ping = false } = {}) {
   return final;
 }
 
+// Attempt to close unclosed braces/brackets/strings to salvage truncated JSON.
+export function recoverTruncatedJson(text) {
+  let depth = 0, inString = false, escape = false, openChar = null;
+  let result = "";
+  for (const ch of text) {
+    if (escape) { escape = false; result += ch; continue; }
+    if (ch === "\\" && inString) { escape = true; result += ch; continue; }
+    if (ch === '"') { inString = !inString; result += ch; continue; }
+    if (inString) { result += ch; continue; }
+    if (ch === "{" || ch === "[") { depth++; openChar = ch; result += ch; continue; }
+    if (ch === "}" || ch === "]") {
+      if (openChar) { depth--; openChar = null; }
+      result += ch; continue;
+    }
+    result += ch;
+  }
+  // Close any dangling openers; append trailing quotes/braces.
+  while (depth > 0) {
+    result += openChar === "{" ? "}" : "]";
+    depth--;
+  }
+  // If last char is an unclosed quote, close it.
+  if (inString) result += '"';
+  return result;
+}
+
 export function parseModelObject(text) {
-  const clean = text.replace(/^`{3}(?:json)?\s*/i, "").replace(/\s*`{3}$/, "").trim();
+  let clean = text.replace(/^`{3}(?:json)?\s*/i, "").replace(/\s*`{3}$/, "").trim();
   try {
     const value = JSON.parse(clean);
     if (value && typeof value === "object" && !Array.isArray(value)) return value;
-  } catch { /* Report a model-output error, not a raw JSON parser exception. */ }
+  } catch { /* Try recovery below. */ }
+  // Attempt to salvage truncated JSON.
+  try {
+    const recovered = recoverTruncatedJson(clean);
+    const value = JSON.parse(recovered);
+    if (value && typeof value === "object" && !Array.isArray(value)) return value;
+  } catch { /* Recovery failed. */ }
   throw new CompletionError("The model did not return a complete JSON object. Try a model that supports JSON output.");
 }
