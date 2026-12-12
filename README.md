@@ -1,0 +1,23 @@
+# det-diy
+
+A single-page Duolingo English Test practice studio. [index.html](./index.html) is the source of truth; the build packages it unchanged for static hosting. Vue, Tailwind and PDF.js still load from their CDNs.
+
+## Serve with Node.js
+
+With Node.js 22 or later and npm installed, run:
+
+```sh
+npm start
+```
+
+Open <http://127.0.0.1:8000/>. Startup builds the page first; restart after editing the source. No package installation is needed. Set `PORT` or `HOST` to change the listening address.
+
+To build without serving, run `npm run build`. Deploy the contents of `dist/` to any static host, or run `node scripts/serve.mjs` to serve that build. The original HTML also works with a plain local HTTP server.
+
+## Deploy to GitHub Pages
+
+1. In the repository's **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source.
+2. Push to `main`, or manually run **Deploy det-diy to GitHub Pages** from the Actions tab.
+3. Open the deployment URL shown by the **deploy** job. No repository-name or base-path configuration is needed.
+
+Both modes use the API endpoint configured in the app's Settings. On Pages, the default localhost endpoint refers to the visitor's computer, not GitHub. Browser storage is separate for each origin; use the JSON backup controls to move settings and practice history between them.
