@@ -2,6 +2,10 @@
 
 A single-page Duolingo English Test practice studio. The Vue template lives in [index.html](./index.html), with styles and JavaScript modules in [assets/](./assets/). The build copies both into `dist/` for static hosting. Vue, Tailwind and PDF.js still load from their CDNs.
 
+## Development with live reload
+
+Run `npm run dev` and open <http://127.0.0.1:8000/>. Saving the HTML or a JavaScript or CSS file in [assets/](./assets/) refreshes connected browser tabs. This mode serves source files directly; no build or manual restart is needed. Use `HOST` and `PORT` to override the address.
+
 ## Serve with Node.js
 
 With Node.js 22 or later and npm installed, run:

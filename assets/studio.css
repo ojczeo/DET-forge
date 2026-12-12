@@ -612,3 +612,13 @@ dialog::backdrop {
 .gap-word { display: inline-block; max-width: 100%; }
 input.letter-cell { width: 1.4em; height: 1.8em; margin: 0 1px; padding: 0; border-radius: 3px; text-align: center; vertical-align: middle; font: 500 0.95em var(--mono); }
 .request-progress { width: 100%; height: 5px; accent-color: var(--blue); }
+
+dialog.popup { margin: auto; width: min(660px, 94vw); height: fit-content; max-height: 85dvh; }
+.log-row { border-top: 1px solid var(--line); margin: 12px 0; padding: 10px 0; }
+.log-row summary { cursor: pointer; }
+.log-row pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.6 var(--mono); background: #80808014; padding: 12px; max-height: 22rem; overflow: auto; }
+.toast-stack { position: fixed; bottom: 1rem; right: 1rem; z-index: 20; display: grid; gap: .5rem; max-width: min(26rem, 92vw); }
+.toast { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; background: #fff2cc; color: #48350c; border: 1px solid #d7b85b; border-radius: 8px; padding: 12px; box-shadow: 0 3px 15px #0002; }
+.toast.error { background: #ffebe8; color: #77291f; border-color: #db9990; }
+.toast span { grid-column: 1; }
+.toast button { grid-column: 2; grid-row: 1/3; background: none; border: 0; color: inherit; }

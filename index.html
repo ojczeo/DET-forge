@@ -182,6 +182,9 @@
                 Source library
               </h2>
               <p class="desc">Ground your tasks in a preparation PDF.</p>
+              <button class="btn" @click="openPanel('Install resources')">Resource installer</button>
+              <p v-if="installedFiles.length" class="desc">{{installedFiles.length}} library sources ready.
+                <button v-if="state.cachedPdfContext.text" class="plain" @click="state.cachedPdfContext={filename:'',text:''};pdfStatus=''">Use library instead of selected PDF</button></p>
               <label class="field" for="repo">Repository PDF</label>
               <select id="repo" v-model="selection" @change="loadRemote" :disabled="pdfBusy">
                 <option value="">
@@ -243,10 +246,10 @@
           </aside>
         </div>
       </main>
-      <dialog ref="drawer" @click="backdrop" @close="panel=''">
+      <dialog ref="drawer" :class="{popup: ['Install resources','Request history'].includes(panel)}" :aria-label="panel" @cancel="panel==='Install resources' && (state.installSeen=true)" @click="backdrop" @close="panel=''">
         <div class="cardhead">
           <h2>{{panel}}</h2>
-          <button class="btn" @click="$refs.drawer.close()" aria-label="Close drawer">✕</button>
+          <button class="btn" @click="panel==='Install resources' ? closeInstaller() : $refs.drawer.close()" aria-label="Close drawer">✕</button>
         </div>
         <template v-if="panel==='Settings'">
           <h3>API connection</h3>
@@ -280,11 +283,12 @@
           </div>
           <div class="formgroup">
             <h3>API request log</h3>
-            <p class="desc">Last 50 requests in this session.</p>
             <p v-if="!requestLog.length" class="desc">No requests yet.</p>
-            <ul class="history"><li v-for="entry in requestLog" :key="entry.id"><strong>{{entry.label}}</strong> · {{entry.stage}}
-              <p class="micro">{{new Date(entry.start).toLocaleTimeString()}} · {{elapsed(entry)}} s · {{entry.model}} <span v-if="entry.http">· HTTP {{entry.http}}</span></p>
-              <progress v-if="!entry.end" class="request-progress" aria-label="Request in progress"></progress></li></ul>
+            <details v-for="entry in requestLog.slice(0,3)" :key="entry.id" class="log-row">
+              <summary>{{entry.label}} · {{entry.stage}}</summary>
+              <pre v-for="(attempt,i) in entry.attempts" :key="i">{{JSON.stringify(attempt.payload,null,2)}}</pre>
+            </details>
+            <button class="btn" @click="openPanel('Request history')">Full request history ({{requestLog.length}})</button>
           </div>
           <div class="formgroup"><h3>Local data</h3>
             <p class="desc">
@@ -293,7 +297,7 @@
             <div class="actions">
               <button class="btn" @click="backup">Export JSON Backup</button>
               <button class="btn" @click="$refs.importer.click()">Import JSON Backup</button>
-              <button class="btn" @click="reset">Reset LocalStorage</button>
+              <button class="btn" :disabled="installing" @click="reset">Reset LocalStorage</button>
             </div>
             <input
               ref="importer"
@@ -305,6 +309,29 @@
             />
             <p class="desc" role="status">{{dataMsg}}</p>
           </div>
+        </template>
+        <template v-else-if="panel==='Install resources'">
+          <p>Download the preparation PDFs from GitHub and cache them in this browser.</p>
+          <p class="desc">Task generation sends one excerpt to your configured model. A selected PDF takes priority; otherwise the app chooses an installed source. Installation itself sends nothing to the model.</p>
+          <p role="status">{{listing ? 'Loading repository list…' : installStatus || (files.length + ' repository PDFs · ' + installedFiles.length + ' ready')}}</p>
+          <progress v-if="installing" class="request-progress" aria-label="Installing resources"></progress>
+          <ul v-if="installFailures.length"><li v-for="error in installFailures" :key="error">{{error}}</li></ul>
+          <div class="actions"><button v-if="repoError" class="btn" @click="getFiles">Retry repository list</button>
+            <button class="btn primary" :disabled="listing||installing||!files.length" @click="installLibrary">{{installing?'Installing…':installFailures.length?'Retry installation':'Install resources'}}</button>
+            <button class="btn" @click="closeInstaller">{{installing?'Continue in background':installStatus?'Close':'Not now'}}</button></div>
+        </template>
+        <template v-else-if="panel==='Request history'">
+          <button class="plain" @click="openPanel('Settings')">← Settings</button>
+          <p class="desc">Saved on this browser. Expand a request to inspect its messages, result and retries. Authorization headers are not recorded.</p>
+          <p v-if="!requestLog.length">No requests yet.</p>
+          <details class="log-row" v-for="entry in requestLog" :key="entry.id">
+            <summary><strong>{{entry.label}}</strong> · {{entry.stage}}<br><span class="micro">{{new Date(entry.start).toLocaleString()}} · {{elapsed(entry)}} s · {{entry.model}}</span></summary>
+            <section v-for="(attempt,i) in entry.attempts" :key="i">
+              <h3>Attempt {{i+1}}</h3><p class="micro">{{attempt.endpoint}} · {{attempt.http || 'No HTTP status'}}</p>
+              <pre>{{JSON.stringify(attempt.payload,null,2)}}</pre>
+              <p v-if="attempt.error">{{attempt.error}}</p><pre v-if="attempt.response">{{attempt.response}}</pre>
+            </section>
+          </details>
         </template>
         <template v-else-if="panel==='Leaderboard'">
           <label class="field" for="board-filter">Practice module</label>
@@ -342,6 +369,10 @@
           </ul>
         </template>
       </dialog>
+      <teleport :to="panel ? $refs.drawer : 'body'"><div class="toast-stack" aria-live="polite">
+        <div v-for="toast in toasts" :key="toast.id" class="toast" :class="{error:toast.kind==='Error'}">
+          <strong>{{toast.kind}}</strong><span>{{toast.text}}</span><button aria-label="Dismiss notification" @click="dismissToast(toast.id)">×</button>
+        </div></div></teleport>
     </div>
     <p id="boot" style="padding: 20px">
       Loading practice studio… If it does not open, check your connection to the Vue CDN.

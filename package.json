@@ -4,6 +4,7 @@
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
+    "dev": "node scripts/serve.mjs --watch",
     "build": "node scripts/build.mjs",
     "prestart": "npm run build",
     "start": "node scripts/serve.mjs"

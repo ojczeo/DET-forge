@@ -136,6 +136,7 @@ function fresh() {
       },
     },
     scoreHistory: [],
+    installSeen: false,
     dismissed: "",
   };
 }
@@ -165,6 +166,7 @@ function validState(data) {
     d.settings.darkMode = a.darkMode;
   }
   d.cachedPdfContext = { filename: p.filename, text: p.text.slice(0, 18000) };
+  d.installSeen = data.installSeen === true;
   d.dismissed = str(data.dismissed) ? data.dismissed : "";
   d.currentSession.active = cs.active;
   for (const { id } of modules) {
