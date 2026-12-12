@@ -114,6 +114,8 @@ function fresh() {
       modelName: presets[0].model,
       bionicEnabled: true,
       darkMode: window.matchMedia("(prefers-color-scheme: dark)").matches,
+      // optional project identifier for LLM‑side context
+      projectId: "",
     },
     cachedPdfContext: { filename: "", text: "" },
     currentSession: {
@@ -136,6 +138,10 @@ function fresh() {
       },
     },
     scoreHistory: [],
+    // New: library info – array of {name,url,extracted,text,uploaded}
+    library: [],
+    // "urls" means we rely on model‑side fetching, "extracted" means we send raw text.
+    libraryContext: "",
     installSeen: false,
     dismissed: "",
   };
@@ -157,7 +163,10 @@ function validState(data) {
     !str(p?.filename) ||
     !str(p.text) ||
     !modules.some((m) => m.id === cs?.active) ||
-    !Array.isArray(data.scoreHistory)
+    !Array.isArray(data.scoreHistory) ||
+    // New library validation – optional
+    (data.library && !Array.isArray(data.library)) ||
+    (data.libraryContext && !["", "urls", "extracted"].includes(data.libraryContext))
   )
     fail();
   for (const k of ["apiUrl", "apiKey", "modelName", "bionicEnabled"]) d.settings[k] = a[k];
@@ -169,6 +178,16 @@ function validState(data) {
   d.installSeen = data.installSeen === true;
   d.dismissed = str(data.dismissed) ? data.dismissed : "";
   d.currentSession.active = cs.active;
+  // Preserve library state if present
+  if (Array.isArray(data.library)) d.library = data.library.map((l) => ({
+    name: l.name || "",
+    url: l.url || "",
+    extracted: !!l.extracted,
+    uploaded: !!l.uploaded,
+    text: typeof l.text === "string" ? l.text : "",
+  }));
+  d.libraryContext = data.libraryContext || "";
+
   for (const { id } of modules) {
     const t = cs.tasks?.[id],
       out = d.currentSession.tasks[id],
@@ -210,3 +229,4 @@ function validState(data) {
 }
 
 export { presets, modules, ctest, drill, fresh, validState };
+
